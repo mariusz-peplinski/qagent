@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettle &amp; Co. - Subscription</title>
+<!--
+  Demo page for layout-audit.js. Every rule marked "planted bug" is a
+  deliberate, ordinary CSS mistake. Nothing else on the page is meant to be broken.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 system-ui, sans-serif; color: #1f2328; background: #f4f1ec; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #2f2a24; color: #fff; }
+  .logo { font-weight: 700; }
+  /* planted bug: fixed width + nowrap + overflow hidden, but no text-overflow: ellipsis */
+  .user-chip { width: 120px; white-space: nowrap; overflow: hidden; padding: 4px 10px; border-radius: 999px; background: #4a4239; font-size: 14px; }
+  main { max-width: 640px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 24px; margin: 0 0 16px; }
+  .card { position: relative; background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  /* planted bug: one-line height cap on a title that wraps on narrow screens */
+  .plan-title { height: 1.45em; overflow: hidden; margin: 0 0 8px; font-size: 18px; }
+  /* planted bug: absolutely positioned price with no space reserved for it in the title */
+  .price { position: absolute; top: 16px; right: 16px; font-size: 18px; font-weight: 700; background: #fff; }
+  /* planted bug: ribbon pushed outside the card, which sits at the screen edge on mobile */
+  .ribbon { position: absolute; top: -10px; right: -28px; padding: 2px 10px; background: #c2410c; color: #fff; font-size: 12px; font-weight: 700; border-radius: 4px; }
+  .meta { margin: 0 0 12px; color: #57606a; }
+  /* planted bug: fixed-width button with a label that does not fit */
+  .cta { width: 180px; white-space: nowrap; padding: 10px 14px; border: 0; border-radius: 8px; background: #2f2a24; color: #fff; font: inherit; font-weight: 600; }
+  .link-button { padding: 0; border: 0; background: none; color: #0b5cad; font: inherit; text-decoration: underline; cursor: pointer; }
+  /* planted bug: long referral link with no overflow-wrap */
+  .referral code { font-size: 15px; background: #f0ebe3; padding: 2px 4px; border-radius: 4px; }
+  /* planted bug: cookie bar and chat button both claim the bottom corner, and the bar is on top */
+  .cookie-bar { z-index: 2; position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: #1f2328; color: #fff; font-size: 14px; }
+  .cookie-bar button { flex: none; padding: 6px 12px; border: 0; border-radius: 6px; background: #fff; color: #1f2328; font: inherit; }
+  .chat { position: fixed; right: 16px; bottom: 16px; z-index: 1; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #c2410c; color: #fff; font: 700 20px/1 system-ui, sans-serif; }
+  .backdrop { z-index: 3; position: fixed; inset: 0; background: rgba(0,0,0,.45); }
+  /* planted bug: dialog has no max-height and no internal scrolling */
+  .modal { z-index: 4; position: fixed; top: 10vh; left: 50%; width: min(520px, calc(100vw - 32px)); transform: translateX(-50%); padding: 20px; background: #fff; border-radius: 10px; }
+  .modal h2 { margin-top: 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">Kettle &amp; Co.</span>
+  <span class="user-chip">Alexandra Konstantinopoulou</span>
+</header>
+
+<main>
+  <h1>Your subscription</h1>
+
+  <section class="card">
+    <span class="ribbon">NEW</span>
+    <h2 class="plan-title">Single-origin Ethiopia Yirgacheffe, two bags a week</h2>
+    <span class="price">$38.00</span>
+    <p class="meta">Next delivery on Tuesday. Ground for pour-over.</p>
+    <button class="cta" type="button">Continue to secure checkout</button>
+  </section>
+
+  <section class="card referral">
+    <h2>Invite a friend</h2>
+    <p>Share your link: <code>kettle.example/r/AlexandraKonstantinopoulouSpringReferral2026</code></p>
+    <button class="link-button" type="button" id="open-terms">View delivery terms</button>
+  </section>
+</main>
+
+<button class="chat" type="button" aria-label="Chat with us">?</button>
+
+<div class="cookie-bar">
+  <span>We use cookies to remember your grind size and delivery day.</span>
+  <button type="button">OK</button>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="terms-title" id="terms" hidden>
+  <h2 id="terms-title">Delivery terms</h2>
+  <p>Orders placed before 2 pm ship the same working day. Orders placed after 2 pm, at weekends or on public holidays ship on the next working day.</p>
+  <p>We roast on Mondays and Thursdays. Beans are packed within 48 hours of roasting and sealed with a one-way valve, so a puffed bag is normal and not a sign of damage.</p>
+  <p>Deliveries go by tracked post. If a parcel has not arrived five working days after dispatch, write to us and we will send a replacement or refund the order, whichever you prefer.</p>
+  <p>You can pause, skip or change a delivery up to 24 hours before it ships. Changes made later apply to the following delivery.</p>
+  <p>Cancelling stops all future deliveries. Bags that have already shipped cannot be cancelled, but unopened bags can be returned within 14 days.</p>
+  <button class="cta" type="button" id="close-terms">Close</button>
+</div>
+
+<script>
+  const terms = document.getElementById('terms');
+  const backdrop = document.getElementById('backdrop');
+  const setOpen = (open) => { terms.hidden = !open; backdrop.hidden = !open; };
+  document.getElementById('open-terms').addEventListener('click', () => setOpen(true));
+  document.getElementById('close-terms').addEventListener('click', () => setOpen(false));
+</script>
+</body>
+</html>

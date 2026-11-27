@@ -1,0 +1,488 @@
+[
+  {
+    "scenario": "mobile",
+    "report": {
+      "url": "http://127.0.0.1:4173/",
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "elementsScanned": 30,
+      "counts": {
+        "document-overflow-x": 1,
+        "text-clipped-x": 1,
+        "viewport-escape": 1,
+        "text-clipped-y": 1,
+        "text-overflow-x": 2,
+        "text-overlap": 1,
+        "click-blocked": 1
+      },
+      "violations": [
+        {
+          "type": "document-overflow-x",
+          "severity": "error",
+          "message": "page scrolls horizontally (scrollWidth 543 > viewport 375)",
+          "path": "html",
+          "text": "Kettle & Co. - Subscription * { box-sizing: border-box; } bo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 375,
+            "h": 528
+          }
+        },
+        {
+          "type": "text-clipped-x",
+          "severity": "error",
+          "message": "text cut off horizontally without ellipsis (83px hidden)",
+          "path": "html > body > header > span.user-chip:nth-of-type(2)",
+          "text": "Alexandra Konstantinopoulou",
+          "rect": {
+            "x": 239,
+            "y": 12,
+            "w": 120,
+            "h": 28
+          }
+        },
+        {
+          "type": "viewport-escape",
+          "severity": "warning",
+          "message": "positioned element extends horizontally outside the viewport (left 339, right 387, viewport 375)",
+          "path": "body > main > section.card:nth-of-type(1) > span.ribbon:nth-of-type(1)",
+          "text": "NEW",
+          "rect": {
+            "x": 339,
+            "y": 117,
+            "w": 48,
+            "h": 21
+          }
+        },
+        {
+          "type": "text-clipped-y",
+          "severity": "warning",
+          "message": "text cut off vertically (26px hidden)",
+          "path": "body > main > section.card:nth-of-type(1) > h2.plan-title",
+          "text": "Single-origin Ethiopia Yirgacheffe, two bags a week",
+          "rect": {
+            "x": 32,
+            "y": 143,
+            "w": 311,
+            "h": 26
+          }
+        },
+        {
+          "type": "text-overflow-x",
+          "severity": "error",
+          "message": "text extends 41px past its box",
+          "path": "body > main > section.card:nth-of-type(1) > button.cta",
+          "text": "Continue to secure checkout",
+          "rect": {
+            "x": 32,
+            "y": 236,
+            "w": 180,
+            "h": 43
+          }
+        },
+        {
+          "type": "text-overflow-x",
+          "severity": "error",
+          "message": "text extends 200px past its box",
+          "path": "body > main > section.card.referral:nth-of-type(2) > p",
+          "text": "Share your link: kettle.example/r/AlexandraKonstantinopoulou",
+          "rect": {
+            "x": 32,
+            "y": 401,
+            "w": 311,
+            "h": 48
+          }
+        },
+        {
+          "type": "text-overlap",
+          "severity": "error",
+          "message": "text overlaps text of \"body > main > section.card:nth-of-type(1) > span.price:nth-of-type(2)\" (\"$38.00\") by 57x26px",
+          "path": "body > main > section.card:nth-of-type(1) > h2.plan-title",
+          "text": "Single-origin Ethiopia Yirgacheffe, two bags a week",
+          "rect": {
+            "x": 32,
+            "y": 143,
+            "w": 311,
+            "h": 26
+          }
+        },
+        {
+          "type": "click-blocked",
+          "severity": "info",
+          "message": "center point is covered by \"html > body > div.cookie-bar:nth-of-type(1) > button\" — expected if an overlay is open, otherwise a defect",
+          "path": "html > body > button.chat",
+          "text": "?",
+          "rect": {
+            "x": 311,
+            "y": 603,
+            "w": 48,
+            "h": 48
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "mobile-dialog",
+    "report": {
+      "url": "http://127.0.0.1:4173/",
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "elementsScanned": 30,
+      "counts": {
+        "document-overflow-x": 1,
+        "text-clipped-x": 1,
+        "viewport-escape": 1,
+        "text-clipped-y": 1,
+        "text-overflow-x": 2,
+        "dialog-oversize": 1,
+        "text-overlap": 1,
+        "click-blocked": 4
+      },
+      "violations": [
+        {
+          "type": "document-overflow-x",
+          "severity": "error",
+          "message": "page scrolls horizontally (scrollWidth 543 > viewport 375)",
+          "path": "html",
+          "text": "Kettle & Co. - Subscription * { box-sizing: border-box; } bo",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 375,
+            "h": 528
+          }
+        },
+        {
+          "type": "text-clipped-x",
+          "severity": "error",
+          "message": "text cut off horizontally without ellipsis (83px hidden)",
+          "path": "html > body > header > span.user-chip:nth-of-type(2)",
+          "text": "Alexandra Konstantinopoulou",
+          "rect": {
+            "x": 239,
+            "y": 12,
+            "w": 120,
+            "h": 28
+          }
+        },
+        {
+          "type": "viewport-escape",
+          "severity": "warning",
+          "message": "positioned element extends horizontally outside the viewport (left 339, right 387, viewport 375)",
+          "path": "body > main > section.card:nth-of-type(1) > span.ribbon:nth-of-type(1)",
+          "text": "NEW",
+          "rect": {
+            "x": 339,
+            "y": 117,
+            "w": 48,
+            "h": 21
+          }
+        },
+        {
+          "type": "text-clipped-y",
+          "severity": "warning",
+          "message": "text cut off vertically (26px hidden)",
+          "path": "body > main > section.card:nth-of-type(1) > h2.plan-title",
+          "text": "Single-origin Ethiopia Yirgacheffe, two bags a week",
+          "rect": {
+            "x": 32,
+            "y": 143,
+            "w": 311,
+            "h": 26
+          }
+        },
+        {
+          "type": "text-overflow-x",
+          "severity": "error",
+          "message": "text extends 41px past its box",
+          "path": "body > main > section.card:nth-of-type(1) > button.cta",
+          "text": "Continue to secure checkout",
+          "rect": {
+            "x": 32,
+            "y": 236,
+            "w": 180,
+            "h": 43
+          }
+        },
+        {
+          "type": "text-overflow-x",
+          "severity": "error",
+          "message": "text extends 200px past its box",
+          "path": "body > main > section.card.referral:nth-of-type(2) > p",
+          "text": "Share your link: kettle.example/r/AlexandraKonstantinopoulou",
+          "rect": {
+            "x": 32,
+            "y": 401,
+            "w": 311,
+            "h": 48
+          }
+        },
+        {
+          "type": "dialog-oversize",
+          "severity": "error",
+          "message": "dialog/overlay exceeds viewport (343x705 vs 375x667) — content may be unreachable",
+          "path": "div#terms",
+          "text": "Delivery terms Orders placed before 2 pm ship the same worki",
+          "rect": {
+            "x": 16,
+            "y": 67,
+            "w": 343,
+            "h": 705
+          }
+        },
+        {
+          "type": "text-overlap",
+          "severity": "error",
+          "message": "text overlaps text of \"body > main > section.card:nth-of-type(1) > span.price:nth-of-type(2)\" (\"$38.00\") by 57x26px",
+          "path": "body > main > section.card:nth-of-type(1) > h2.plan-title",
+          "text": "Single-origin Ethiopia Yirgacheffe, two bags a week",
+          "rect": {
+            "x": 32,
+            "y": 143,
+            "w": 311,
+            "h": 26
+          }
+        },
+        {
+          "type": "click-blocked",
+          "severity": "info",
+          "message": "center point is covered by \"div#terms > p:nth-of-type(2)\" — expected if an overlay is open, otherwise a defect",
+          "path": "body > main > section.card:nth-of-type(1) > button.cta",
+          "text": "Continue to secure checkout",
+          "rect": {
+            "x": 32,
+            "y": 236,
+            "w": 180,
+            "h": 43
+          }
+        },
+        {
+          "type": "click-blocked",
+          "severity": "info",
+          "message": "center point is covered by \"div#terms > p:nth-of-type(3)\" — expected if an overlay is open, otherwise a defect",
+          "path": "button#open-terms",
+          "text": "View delivery terms",
+          "rect": {
+            "x": 32,
+            "y": 465,
+            "w": 137,
+            "h": 23
+          }
+        },
+        {
+          "type": "click-blocked",
+          "severity": "info",
+          "message": "center point is covered by \"div#terms > p:nth-of-type(5)\" — expected if an overlay is open, otherwise a defect",
+          "path": "html > body > button.chat",
+          "text": "?",
+          "rect": {
+            "x": 311,
+            "y": 603,
+            "w": 48,
+            "h": 48
+          }
+        },
+        {
+          "type": "click-blocked",
+          "severity": "info",
+          "message": "center point is covered by \"div#terms > p:nth-of-type(5)\" — expected if an overlay is open, otherwise a defect",
+          "path": "html > body > div.cookie-bar:nth-of-type(1) > button",
+          "text": "OK",
+          "rect": {
+            "x": 316,
+            "y": 619,
+            "w": 43,
+            "h": 32
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "desktop",
+    "report": {
+      "url": "http://127.0.0.1:4173/",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "elementsScanned": 30,
+      "counts": {
+        "text-clipped-x": 1,
+        "text-overflow-x": 1,
+        "text-overlap": 1,
+        "click-blocked": 1
+      },
+      "violations": [
+        {
+          "type": "text-clipped-x",
+          "severity": "error",
+          "message": "text cut off horizontally without ellipsis (83px hidden)",
+          "path": "html > body > header > span.user-chip:nth-of-type(2)",
+          "text": "Alexandra Konstantinopoulou",
+          "rect": {
+            "x": 1144,
+            "y": 12,
+            "w": 120,
+            "h": 28
+          }
+        },
+        {
+          "type": "text-overflow-x",
+          "severity": "error",
+          "message": "text extends 41px past its box",
+          "path": "body > main > section.card:nth-of-type(1) > button.cta",
+          "text": "Continue to secure checkout",
+          "rect": {
+            "x": 352,
+            "y": 212,
+            "w": 180,
+            "h": 43
+          }
+        },
+        {
+          "type": "text-overlap",
+          "severity": "error",
+          "message": "text overlaps text of \"body > main > section.card:nth-of-type(1) > span.price:nth-of-type(2)\" (\"$38.00\") by 57x26px",
+          "path": "body > main > section.card:nth-of-type(1) > h2.plan-title",
+          "text": "Single-origin Ethiopia Yirgacheffe, two bags a week",
+          "rect": {
+            "x": 352,
+            "y": 143,
+            "w": 576,
+            "h": 26
+          }
+        },
+        {
+          "type": "click-blocked",
+          "severity": "info",
+          "message": "center point is covered by \"html > body > div.cookie-bar:nth-of-type(1)\" — expected if an overlay is open, otherwise a defect",
+          "path": "html > body > button.chat",
+          "text": "?",
+          "rect": {
+            "x": 1216,
+            "y": 736,
+            "w": 48,
+            "h": 48
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "desktop-dialog",
+    "report": {
+      "url": "http://127.0.0.1:4173/",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "elementsScanned": 30,
+      "counts": {
+        "text-clipped-x": 1,
+        "text-overflow-x": 1,
+        "text-overlap": 1,
+        "click-blocked": 4
+      },
+      "violations": [
+        {
+          "type": "text-clipped-x",
+          "severity": "error",
+          "message": "text cut off horizontally without ellipsis (83px hidden)",
+          "path": "html > body > header > span.user-chip:nth-of-type(2)",
+          "text": "Alexandra Konstantinopoulou",
+          "rect": {
+            "x": 1144,
+            "y": 12,
+            "w": 120,
+            "h": 28
+          }
+        },
+        {
+          "type": "text-overflow-x",
+          "severity": "error",
+          "message": "text extends 41px past its box",
+          "path": "body > main > section.card:nth-of-type(1) > button.cta",
+          "text": "Continue to secure checkout",
+          "rect": {
+            "x": 352,
+            "y": 212,
+            "w": 180,
+            "h": 43
+          }
+        },
+        {
+          "type": "text-overlap",
+          "severity": "error",
+          "message": "text overlaps text of \"body > main > section.card:nth-of-type(1) > span.price:nth-of-type(2)\" (\"$38.00\") by 57x26px",
+          "path": "body > main > section.card:nth-of-type(1) > h2.plan-title",
+          "text": "Single-origin Ethiopia Yirgacheffe, two bags a week",
+          "rect": {
+            "x": 352,
+            "y": 143,
+            "w": 576,
+            "h": 26
+          }
+        },
+        {
+          "type": "click-blocked",
+          "severity": "info",
+          "message": "center point is covered by \"div#terms\" — expected if an overlay is open, otherwise a defect",
+          "path": "body > main > section.card:nth-of-type(1) > button.cta",
+          "text": "Continue to secure checkout",
+          "rect": {
+            "x": 352,
+            "y": 212,
+            "w": 180,
+            "h": 43
+          }
+        },
+        {
+          "type": "click-blocked",
+          "severity": "info",
+          "message": "center point is covered by \"div#terms > p:nth-of-type(4)\" — expected if an overlay is open, otherwise a defect",
+          "path": "button#open-terms",
+          "text": "View delivery terms",
+          "rect": {
+            "x": 352,
+            "y": 442,
+            "w": 137,
+            "h": 23
+          }
+        },
+        {
+          "type": "click-blocked",
+          "severity": "info",
+          "message": "center point is covered by \"div#backdrop\" — expected if an overlay is open, otherwise a defect",
+          "path": "html > body > button.chat",
+          "text": "?",
+          "rect": {
+            "x": 1216,
+            "y": 736,
+            "w": 48,
+            "h": 48
+          }
+        },
+        {
+          "type": "click-blocked",
+          "severity": "info",
+          "message": "center point is covered by \"div#backdrop\" — expected if an overlay is open, otherwise a defect",
+          "path": "html > body > div.cookie-bar:nth-of-type(1) > button",
+          "text": "OK",
+          "rect": {
+            "x": 411,
+            "y": 756,
+            "w": 43,
+            "h": 32
+          }
+        }
+      ]
+    }
+  }
+]

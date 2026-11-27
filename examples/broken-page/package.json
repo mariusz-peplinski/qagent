@@ -1,0 +1,11 @@
+{
+  "name": "qagent-broken-page-example",
+  "private": true,
+  "description": "Runs layout-audit.js against a deliberately broken demo page",
+  "scripts": {
+    "audit": "node run-audit.js"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1"
+  }
+}
