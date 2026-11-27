@@ -97,11 +97,17 @@ async function main() {
       results.push({ scenario: s.name, report });
 
       // No screenshot with the dialog open: boxes for the page underneath would be drawn over it.
+      // Badge numbers match the rows in report.md. document-overflow-x gets no box (its
+      // rect is the whole document); violations on the same box share one badge ("4,7").
       if (!s.openDialog) {
-        const items = report.violations
-          .map((v, i) => ({ n: i + 1, rect: v.rect, severity: v.severity, type: v.type }))
-          .filter((v) => v.type !== 'document-overflow-x'); // its rect is the whole document
-        await page.evaluate(drawBoxes, { items, colors: COLORS });
+        const byRect = new Map();
+        report.violations.forEach((v, i) => {
+          if (v.type === 'document-overflow-x') return;
+          const key = JSON.stringify(v.rect);
+          if (byRect.has(key)) byRect.get(key).n += `,${i + 1}`;
+          else byRect.set(key, { n: String(i + 1), rect: v.rect, severity: v.severity });
+        });
+        await page.evaluate(drawBoxes, { items: [...byRect.values()], colors: COLORS });
         await page.screenshot({ path: path.join(OUT, `${s.name}.png`) });
       }
       await page.close();

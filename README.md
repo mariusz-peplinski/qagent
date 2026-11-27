@@ -9,8 +9,9 @@ a findings report.
 
 [`examples/broken-page`](examples/broken-page) is a one-file subscription page with
 eight ordinary CSS mistakes planted in it. This is what the deterministic layer of
-qagent, `layout-audit.js`, reported at 375x667 (screenshot boxes are drawn from the
-`rect` of each reported violation):
+qagent, `layout-audit.js`, reported at 375x667. The boxes are drawn from the `rect`
+of each reported violation, and the badges are row numbers in `report.md` (row 1,
+`document-overflow-x`, covers the whole page and has no box):
 
 <img src="examples/broken-page/output/mobile.png" width="300" alt="Demo page at 375px wide with numbered boxes around each reported layout defect">
 
@@ -35,37 +36,39 @@ the layout script only; the repo does not include a sample of a full agent repor
 
 ## What it is and why
 
-"Open the page and test it" gets you a happy-path click-through and an opinion about
-a screenshot. qagent gives the agent a procedure instead:
+Ask an agent to "test the page" and you usually get a happy-path click-through and a
+comment on a screenshot. qagent gives it a procedure to follow.
 
-- **It starts in the repo, not the browser.** Before opening a page it reads the diff,
-  greps for every usage of the changed components, styles and hooks, and lists the
-  variants the diff does not handle. That list is where regressions outside the
-  ticket come from.
-- **Attacks are derived, not recalled.** The agent writes down what the implementation
-  assumes (the title fits on one line, the dialog opens once, the request resolves
-  before the next click), finds the cheapest user action that breaks each assumption,
-  states the invariant that must hold, then runs it. The seven attack categories
-  (state-machine abuse, input extremes, timing, focus and keyboard, layout stress,
-  environment, duplicate triggers) are questions that produce assumptions, not a
-  checklist.
-- **Layout defects are measured.** `layout-audit.js` runs in the page after every
-  significant UI state and returns JSON facts. Model judgment comes last, on cropped
-  screenshots, with specific questions, at 375, 768 and 1440px wide.
-- **It makes up the data the UI can't.** When an attack needs a 400-character label or
-  a rare payload, it captures a real response, mutates one field, and serves it with
-  `page.route()`, MSW or a throwaway Storybook story.
-- **Findings come with a replay.** Each sequence that breaks something is saved as a
-  Playwright test file you can promote into your regression suite.
-- **It reports, it does not fix.** The agent is read-only toward product code, and an
-  inconclusive check is reported as "not verified", not "pass".
+Before it opens a browser, the agent reads the diff, greps for every usage of the
+changed components, styles and hooks, and lists the component variants the diff
+doesn't handle. Those usage sites and variants become the regression scenarios the
+ticket never mentioned.
 
-It is meant to run after code review and a staging deploy, before production. It does
-not replace unit or e2e tests; it assumes they exist and pass.
+For the feature itself, it writes down what the implementation assumes (the title
+fits on one line, the dialog opens once, the request resolves before the next
+click), picks the cheapest user action that breaks each assumption, states the
+invariant that has to survive, and runs it. Seven attack categories prompt for those
+assumptions: state-machine abuse, input extremes, timing, focus and keyboard, layout
+stress, environment, duplicate triggers.
+
+Layout is checked by `layout-audit.js`, which runs in the page after every
+significant UI state and returns JSON. The model looks at screenshots last, cropped to
+the component, with specific questions, at 375, 768 and 1440px.
+
+When an attack needs data the UI can't produce, such as a 400-character label or a
+rare payload, the agent captures a real response, changes one field and serves it
+with `page.route()`, MSW or a throwaway Storybook story.
+
+Each sequence that breaks something is saved as a Playwright test file, so it can go
+into your regression suite. The agent doesn't edit product code, and a check it
+couldn't finish is reported as "not verified".
+
+It is meant for the gap between a staging deploy and production, and it assumes your
+unit and e2e tests exist and pass.
 
 ## Requirements
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code), or the Codex CLI for
+- [Claude Code](https://code.claude.com/docs/en/overview), or the Codex CLI for
   the port.
 - Node.js 18 or newer. `npx` starts [Playwright MCP](https://github.com/microsoft/playwright-mcp)
   (`@playwright/mcp`), which needs a browser it can launch (see its `--browser` option).
@@ -77,7 +80,8 @@ not replace unit or e2e tests; it assumes they exist and pass.
 ## Install for Claude Code
 
 The skill and agent go into the frontend repo you want to test, because the agent
-analyzes that repo and refers to the skill by its project path.
+analyzes that repo and refers to the skill by its project path. Run this from the root
+of that repo:
 
 ```bash
 git clone https://github.com/mariusz-peplinski/qagent ../qagent
@@ -102,12 +106,13 @@ A QA pass makes dozens of browser calls. To skip the prompt for each one, allow 
 server's tools in `.claude/settings.local.json`:
 
 ```json
-{ "permissions": { "allow": ["mcp__playwright"] } }
+{ "permissions": { "allow": ["mcp__playwright__*"] } }
 ```
 
 ## Install for Codex
 
 Codex finds repo skills in `.agents/skills/` and project agents in `.codex/agents/`.
+From the root of the frontend repo:
 
 ```bash
 git clone https://github.com/mariusz-peplinski/qagent ../qagent
@@ -117,9 +122,9 @@ cp ../qagent/.codex/agents/qa-tester.toml .codex/agents/
 codex mcp add playwright -- npx @playwright/mcp@latest
 ```
 
-`codex mcp add` writes to your user config (`~/.codex/config.toml`). To keep the server
-in the project instead, add this to `.codex/config.toml` (Codex loads project config
-only for trusted projects):
+`codex mcp add` writes to your user config (`~/.codex/config.toml`, or the one in
+`$CODEX_HOME`). To keep the server in the project instead, add this to
+`.codex/config.toml` (Codex loads project config only for trusted projects):
 
 ```toml
 [mcp_servers.playwright]
@@ -235,7 +240,7 @@ good-to-know.md               tooling notes, CI recipe, design decisions
 ```
 
 `.beads/`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `.codex/hooks.json` and the
-`[features]` table in `.codex/config.toml` belong to the issue tracker ([beads](https://github.com/steveyegge/beads))
+`[features]` table in `.codex/config.toml` belong to the issue tracker ([beads](https://github.com/gastownhall/beads))
 used while developing qagent. You don't need them to use it; don't copy them.
 
 ## License
